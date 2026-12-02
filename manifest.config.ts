@@ -37,8 +37,7 @@ export default defineManifest({
     default_path: 'src/sidepanel/index.html',
   },
   // "to/" then "docs" in the address bar opens the card with shortcut "docs".
-  // Same keyword as Toby's To/Links, so the habit carries over (only one
-  // extension can own it: turn Toby off).
+  // Only one extension can own a keyword; if another uses to/, turn it off.
   omnibox: { keyword: 'to/' },
   chrome_url_overrides: {
     newtab: 'src/newtab/index.html',

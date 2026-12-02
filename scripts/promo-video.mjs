@@ -86,7 +86,7 @@ await worker.evaluate(async (urls) => {
   await new Promise((r) => setTimeout(r, 500));
 }, ['Team standup notes', 'Inbox (3)'].map(url));
 
-await page.getByRole('button', { name: 'Import from Toby' }).click();
+await page.getByRole('button', { name: 'Import from another tab manager' }).click();
 await page.getByLabel('Toby export (.json)').setInputFiles(path.join(root, 'docs', 'demo-data.json'));
 await page.getByRole('button', { name: 'Import', exact: true }).click();
 await page.locator('.card').first().waitFor();

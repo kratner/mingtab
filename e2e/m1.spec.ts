@@ -110,7 +110,7 @@ test('side panel and board show the same data', async ({ context, page, extensio
 
 test('Toby import (sample, no space map) lands in one space', async ({ page, extensionId }) => {
   await board(page, extensionId);
-  await page.getByRole('button', { name: 'Import from Toby' }).click();
+  await page.getByRole('button', { name: 'Import from another tab manager' }).click();
   await page.getByLabel('Toby export (.json)').setInputFiles(sampleExport);
   await expect(page.getByTestId('in-collections')).toHaveText('3');
   await expect(page.getByTestId('out-collections')).toHaveText('2'); // empty one skipped by default
@@ -125,7 +125,7 @@ test.describe(() => {
   test("Keith's real Toby export imports every card; backup round-trips", async ({ page, extensionId }) => {
     test.setTimeout(90_000);
     await board(page, extensionId);
-    await page.getByRole('button', { name: 'Import from Toby' }).click();
+    await page.getByRole('button', { name: 'Import from another tab manager' }).click();
     await page.getByLabel('Toby export (.json)').setInputFiles(path.join(importsDir, realExport!));
     await page.getByLabel('Space map (optional)').setInputFiles(realMap);
 

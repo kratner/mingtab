@@ -87,7 +87,7 @@ const page = await context.newPage();
 page.on('dialog', (d) => d.accept(d.type() === 'prompt' ? 'Work' : undefined));
 await page.setViewportSize({ width: 1360, height: 760 });
 await page.goto(`chrome-extension://${id}/src/newtab/index.html`);
-await page.getByRole('button', { name: 'Import from Toby' }).click();
+await page.getByRole('button', { name: 'Import from another tab manager' }).click();
 await page.getByLabel('Toby export (.json)').setInputFiles(path.join(root, 'docs', 'demo-data.json'));
 await page.getByRole('button', { name: 'Import', exact: true }).click();
 await page.locator('.card').first().waitFor();

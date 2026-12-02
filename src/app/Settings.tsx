@@ -209,7 +209,13 @@ function TobyImport({ hasData, onImported }: { hasData: boolean; onImported: () 
   const r = plan?.report;
   return (
     <section className="settings-section" aria-labelledby="toby-import">
-      <h3 id="toby-import">Import from Toby</h3>
+      <h3 id="toby-import">Import from another tab manager</h3>
+      <label className="file">
+        Source
+        <select value="toby" onChange={() => undefined}>
+          <option value="toby">Toby (.json export)</option>
+        </select>
+      </label>
       <p className="muted">
         In Toby, open Settings → Export and choose <b>.JSON</b>. Toby's export has no spaces; to keep them, also add a
         space map from <code>scripts/toby-space-map.js</code>. Without one, everything lands in one space.
@@ -681,8 +687,8 @@ function Shortcuts() {
       <h3 id="shortcuts-heading">Address-bar shortcuts</h3>
       <p className="muted">
         Give a tab a shortcut from its edit form (✎). In Chrome, Edge and Brave, type <kbd>to/</kbd> in the address bar,
-        press <kbd>Space</kbd>, then the shortcut and <kbd>Enter</kbd>: <code>to/ docs</code>. If Toby is also
-        installed it owns <b>to/</b> too: turn Toby off on the extensions page.
+        press <kbd>Space</kbd>, then the shortcut and <kbd>Enter</kbd>: <code>to/ docs</code>. If another
+        extension also uses <b>to/</b>, only one can own it: turn the other one off on the extensions page.
       </p>
       <p className="muted">
         <b>Vivaldi</b> doesn't let extensions add address-bar keywords, so set it up once as a search engine: Settings →

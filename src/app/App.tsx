@@ -301,7 +301,7 @@ export function App({ surface }: { surface: Surface }) {
                           Create a space
                         </button>
                         <button type="button" onClick={() => setView('settings')}>
-                          Import from Toby, restore a backup, or sign in to sync
+                          Import from another tab manager, restore a backup, or sign in to sync
                         </button>
                       </div>
                     </div>
