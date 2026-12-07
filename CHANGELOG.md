@@ -3,6 +3,16 @@
 What's new in each MingTab release. Downloads and install steps are on the
 [Releases](https://github.com/kratner/mingtab/releases) page.
 
+## Unreleased
+
+### Fixed
+
+- **Scrolling on a phone or tablet no longer moves cards by accident.** A finger swiping over the board picked up
+  whatever card or open tab it started on. Now a swipe always scrolls; to move a card with your finger, press and hold
+  it for a moment, then drag. Mouse dragging works as before.
+- A card picked up with a finger and let go in place no longer opens its link.
+- The drop line now follows your finger during a touch drag, so the card lands where the line shows.
+
 ## 0.15.1 — 2026-12-06
 
 ### Fixed

@@ -1089,9 +1089,11 @@ button:disabled {
   letter-spacing: -1px;
 }
 
+/* Let a finger on a card scroll the board: touch drags start only after a press-and-hold (TouchSensor in
+   DndProvider.tsx), which then blocks the scroll itself. `none` here made every swipe on a card a drag (#68). */
 .card,
 .open-tab {
-  touch-action: none;
+  touch-action: manipulation;
 }
 
 /* Grip on saved cards and open tabs: hidden until the row is hovered or focused (always faintly visible where

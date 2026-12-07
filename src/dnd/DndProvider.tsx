@@ -3,8 +3,9 @@ import {
   DndContext,
   DragOverlay,
   KeyboardSensor,
-  PointerSensor,
+  MouseSensor,
   pointerWithin,
+  TouchSensor,
   useSensor,
   useSensors,
   type CollisionDetection,
@@ -14,6 +15,7 @@ import {
   type KeyboardCoordinateGetter,
 } from '@dnd-kit/core';
 import { sortableKeyboardCoordinates } from '@dnd-kit/sortable';
+import { getEventCoordinates } from '@dnd-kit/utilities';
 import { createContext, useContext, useRef, useState, type ReactNode } from 'react';
 import { db } from '../db/db';
 import { displayTitle } from '../db/schema';
@@ -54,11 +56,11 @@ function indicatorFor(e: DragMoveEvent): DropIndicator | null {
     }
     return { over: String(over.id), edge: 'after' };
   }
-  // Pointer drags follow the pointer; the keyboard moves the item's centre onto the target.
-  const start = e.activatorEvent as Partial<PointerEvent> | null;
+  // Mouse and touch drags follow the pointer or finger (a TouchEvent keeps its position in `touches`, not `clientY`);
+  // the keyboard moves the item's centre onto the target.
+  const start = e.activatorEvent && !(e.activatorEvent instanceof KeyboardEvent) ? getEventCoordinates(e.activatorEvent) : null;
   const box = e.active.rect.current.translated;
-  const y =
-    typeof start?.clientY === 'number' ? start.clientY + e.delta.y : box ? box.top + box.height / 2 : over.rect.top;
+  const y = start ? start.y + e.delta.y : box ? box.top + box.height / 2 : over.rect.top;
   if (target.type === 'openTab') {
     // An open tab among the open tabs: reorder it in Chrome (any window).
     if (active.type !== 'tab' || active.tab.id === target.tab.id) return null;
@@ -200,15 +202,42 @@ function label(d: DragData) {
   return d.tab.title || d.tab.url || 'Tab';
 }
 
+/** How long a finger must rest on a card, tab or collection before it can be dragged. */
+export const TOUCH_HOLD_MS = 250;
+
+/**
+ * After a touch drag ends, the browser can still send a click to the row the finger started on: a finger held long
+ * enough to pick a card up and lifted without moving would open the card's link. Swallow that one click, which
+ * follows the finger's lift at once. Touch only: after a mouse drag the next click is a real one.
+ */
+function swallowNextClick() {
+  const stop = (e: MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    off();
+  };
+  const off = () => window.removeEventListener('click', stop, true);
+  window.addEventListener('click', stop, true);
+  setTimeout(off, 300);
+}
+
 export function DndProvider({ children }: { children: ReactNode }) {
   const sensors = useSensors(
-    // A 6px threshold keeps plain clicks (open link, focus tab, buttons) working.
-    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
+    // Mouse and pen: a 6px threshold keeps plain clicks (open link, focus tab, buttons) working.
+    useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
+    // Touch: press and hold before a drag starts, so a finger swiping to scroll the board never picks a card up.
+    // Moving more than `tolerance` during the hold cancels it and the browser scrolls (touch-action in app.css).
+    useSensor(TouchSensor, { activationConstraint: { delay: TOUCH_HOLD_MS, tolerance: 5 } }),
     useSensor(KeyboardSensor, { coordinateGetter: keyboardCoordinates }),
   );
   const [dragging, setDragging] = useState<DragData | null>(null);
   const [message, setMessage] = useState('');
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const byTouch = useRef(false);
+  const afterDrag = () => {
+    if (byTouch.current) swallowNextClick();
+    byTouch.current = false;
+  };
   const [indicator, setIndicator] = useState<DropIndicator | null>(null);
   const indicatorRef = useRef<DropIndicator | null>(null);
 
@@ -227,6 +256,7 @@ export function DndProvider({ children }: { children: ReactNode }) {
 
   const onDragEnd = async (e: DragEndEvent) => {
     setDragging(null);
+    afterDrag();
     // Land where the line was drawn (recomputed for the final position, in case no move event followed).
     const line = e.over ? indicatorFor(e) : indicatorRef.current;
     clearIndicator();
@@ -253,11 +283,15 @@ export function DndProvider({ children }: { children: ReactNode }) {
     <DndContext
       sensors={sensors}
       collisionDetection={collision}
-      onDragStart={(e: DragStartEvent) => setDragging((e.active.data.current as DragData) ?? null)}
+      onDragStart={(e: DragStartEvent) => {
+        byTouch.current = typeof TouchEvent !== 'undefined' && e.activatorEvent instanceof TouchEvent;
+        setDragging((e.active.data.current as DragData) ?? null);
+      }}
       onDragMove={track}
       onDragOver={track}
       onDragCancel={() => {
         setDragging(null);
+        afterDrag();
         clearIndicator();
       }}
       onDragEnd={onDragEnd}
