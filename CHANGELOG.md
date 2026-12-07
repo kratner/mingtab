@@ -3,6 +3,21 @@
 What's new in each MingTab release. Downloads and install steps are on the
 [Releases](https://github.com/kratner/mingtab/releases) page.
 
+## 0.15.1 — 2026-12-06
+
+### Fixed
+
+- **Google Drive sync no longer stops for good after one missed sign-in renewal.** MingTab renews its Drive access
+  every hour without asking. If that failed once (the computer was asleep or offline at the time), sync stopped until
+  you clicked Reconnect in Settings, with nothing on the board to say so, and edits stayed on that device. Now MingTab
+  quietly tries again every few minutes and picks up where it left off, and Sync now tries at once.
+- **A "Sync is paused" banner on the board** when it really can't get back in (signed out of Google, say), with a
+  Reconnect button right there.
+
+### Changed
+
+- The import panel's wording and source picker are no longer tied to one app.
+
 ## 0.15.0 — 2026-11-27
 
 ### Added

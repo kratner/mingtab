@@ -11,6 +11,7 @@ import { useSelection } from '../select/selection';
 import { StatsView } from '../stats/StatsView';
 import { requestSync } from '../sync/state';
 import { OpenTabs } from '../tabs/OpenTabs';
+import { SyncBanner } from '../sync/SyncBanner';
 import { UpdateBanner } from '../update/UpdateBanner';
 import {
   applyAppearance,
@@ -194,6 +195,7 @@ export function App({ surface }: { surface: Surface }) {
           ⚙
         </button>
       </header>
+      <SyncBanner />
       <UpdateBanner />
 
       {view === 'settings' ? (

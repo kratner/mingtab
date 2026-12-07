@@ -128,6 +128,7 @@ export async function connectGoogleDrive(): Promise<string> {
     token: null,
     cursor: 0,
     needsReconnect: false,
+    reconnectTriedAt: null,
     lastError: null,
     driveDeviceId: before.driveDeviceId ?? crypto.randomUUID(),
     // A different account (or first time): start over, so everything here goes up.
@@ -146,6 +147,7 @@ export async function disconnectGoogleDrive() {
     driveFileId: null,
     driveSeen: {},
     needsReconnect: false,
+    reconnectTriedAt: null,
     lastError: null,
     lastSyncAt: null,
   });

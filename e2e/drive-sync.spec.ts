@@ -104,12 +104,25 @@ test('Drive sync from Settings: two devices, rename, reconnect, delete synced da
     await syncNow(a);
     expect((await syncState(mac.serviceWorker)).lastError).toBeNull();
 
-    // Silent renewal refused (signed out of Google, say): Settings asks to reconnect.
+    // Silent renewal refused once (asleep or offline when the token ran out):
+    // the board says sync is paused, and a later retry clears it by itself.
     fake.expireAllTokens();
     fake.denySilent = true;
     await syncNow(a);
+    await expect(a.getByRole('alert', { name: 'Sync paused' })).toContainText('lost access to Google Drive');
+    expect(await syncState(mac.serviceWorker)).toMatchObject({ needsReconnect: true });
+    fake.denySilent = false;
+    await syncNow(a);
+    await expect(a.getByRole('alert', { name: 'Sync paused' })).toHaveCount(0);
+    expect(await syncState(mac.serviceWorker)).toMatchObject({ needsReconnect: false, lastError: null });
+
+    // Still refused (signed out of Google, say): the banner and Settings both offer Reconnect.
+    fake.expireAllTokens();
+    fake.denySilent = true;
+    await syncNow(a);
+    await expect(a.getByRole('alert', { name: 'Sync paused' })).toBeVisible();
     await a.getByRole('button', { name: 'Settings' }).click();
-    await expect(a.getByRole('alert')).toContainText('lost access to Google Drive');
+    await expect(a.getByRole('main').getByRole('alert')).toContainText('lost access to Google Drive');
     await a.getByRole('button', { name: 'Reconnect Google Drive' }).click();
     await expect(a.getByRole('button', { name: 'Sync now' })).toBeVisible();
     await expect(a.getByRole('alert')).toHaveCount(0);

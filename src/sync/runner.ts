@@ -29,16 +29,19 @@ class HttpTransport implements Transport {
 
 let running: Promise<void> | null = null;
 
-export function runSync(opts: { onlyIfChanged?: boolean } = {}): Promise<void> {
+/** While Drive access is lost, a silent renewal is retried this often (an explicit Sync now tries at once). */
+export const RECONNECT_RETRY_MS = 5 * 60_000;
+
+export function runSync(opts: { onlyIfChanged?: boolean; explicit?: boolean } = {}): Promise<void> {
   running ??= doSync(opts).finally(() => {
     running = null;
   });
   return running;
 }
 
-async function doSync({ onlyIfChanged }: { onlyIfChanged?: boolean }) {
+async function doSync({ onlyIfChanged, explicit }: { onlyIfChanged?: boolean; explicit?: boolean }) {
   const state = await getSyncState();
-  if (state.backend === 'drive') return doDriveSync(state, !!onlyIfChanged);
+  if (state.backend === 'drive') return doDriveSync(state, !!onlyIfChanged, !!explicit);
   if (!state.token) return;
   // "sync soon" after a local edit: skip if nothing local changed (e.g. the
   // edit was this worker applying remote changes).
@@ -59,12 +62,16 @@ async function doSync({ onlyIfChanged }: { onlyIfChanged?: boolean }) {
 
 export const driveClient = () => new DriveClient({ baseUrl: DRIVE_URL, getToken: getDriveToken });
 
-async function doDriveSync(state: SyncState, onlyIfChanged: boolean) {
+async function doDriveSync(state: SyncState, onlyIfChanged: boolean, explicit: boolean) {
   if (!state.email || !state.driveDeviceId) return;
-  // Waiting for the person to click Reconnect; silent renewal already failed.
-  if (state.needsReconnect) return;
-  if (onlyIfChanged && (await collectLocalChanges(db, state.pushMark)).length === 0) return;
-  await patchSyncState({ syncing: true });
+  // Silent renewal failed earlier. That's often passing (asleep or offline
+  // when the hour-long token ran out), so keep retrying it quietly every few
+  // minutes rather than waiting for a Reconnect click; the board shows a
+  // banner meanwhile. Sync now retries at once.
+  if (state.needsReconnect) {
+    if (!explicit && state.reconnectTriedAt && Date.now() - state.reconnectTriedAt < RECONNECT_RETRY_MS) return;
+  } else if (onlyIfChanged && (await collectLocalChanges(db, state.pushMark)).length === 0) return;
+  await patchSyncState({ syncing: true, ...(state.needsReconnect ? { reconnectTriedAt: Date.now() } : {}) });
   try {
     const { state: next } = await driveSyncOnce(
       db,
@@ -78,14 +85,18 @@ async function doDriveSync(state: SyncState, onlyIfChanged: boolean) {
       pushMark: next.pushMark,
       lastSyncAt: Date.now(),
       lastError: null,
+      needsReconnect: false,
+      reconnectTriedAt: null,
       syncing: false,
     });
   } catch (e) {
     if (e instanceof DriveAuthError) {
+      const firstTime = !state.needsReconnect;
       await patchSyncState({
         syncing: false,
         needsReconnect: true,
-        lastError: 'MingTab lost access to Google Drive. Click Reconnect to keep syncing.',
+        ...(firstTime ? { reconnectTriedAt: Date.now() } : {}),
+        lastError: 'MingTab lost access to Google Drive. It keeps trying; Reconnect fixes it now.',
       });
     } else if (e instanceof DriveDataDeleted) {
       // Turned off here; local collections stay. Turning sync on again uploads them afresh.

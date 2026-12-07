@@ -53,7 +53,7 @@ chrome.alarms.onAlarm.addListener((a) => {
 let soon: ReturnType<typeof setTimeout> | undefined;
 chrome.runtime.onMessage.addListener((msg: { type?: string }, _sender, reply) => {
   if (msg?.type === 'mingtab:sync-now') {
-    runSync().then(() => reply(true), () => reply(false));
+    runSync({ explicit: true }).then(() => reply(true), () => reply(false));
     return true; // reply asynchronously
   }
   if (msg?.type === 'mingtab:drive-delete') {

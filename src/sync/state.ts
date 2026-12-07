@@ -23,6 +23,8 @@ export interface SyncState {
   syncing: boolean;
   /** Drive: access lapsed and couldn't be renewed silently; the person must click Reconnect. */
   needsReconnect: boolean;
+  /** Drive: when the last silent renewal was tried while needsReconnect was set (they're retried every few minutes). */
+  reconnectTriedAt: number | null;
   /** Drive: this device's id (names its file); kept across sign-outs so the same file is reused. */
   driveDeviceId: string | null;
   /** Drive: this device's own file, once created. */
@@ -42,6 +44,7 @@ export const EMPTY: SyncState = {
   lastError: null,
   syncing: false,
   needsReconnect: false,
+  reconnectTriedAt: null,
   driveDeviceId: null,
   driveFileId: null,
   driveSeen: {},
