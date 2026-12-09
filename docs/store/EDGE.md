@@ -17,6 +17,7 @@ Store's ([LISTING.md](LISTING.md)) unless this file says otherwise.
 | 2026-12-09 | **0.15.2** released on GitHub (touch fix #68 + Edge build). `release/mingtab-0.15.2-edge.zip` ready for the first Partner Center upload. |
 | 2026-12-09 | Listing filled in by Claude in Partner Center (Keith's account): package 0.15.2 verified; Availability Public, 241 markets + future; Properties Productivity, website/support https://fourounces.live/mingtab/; Privacy as in this file (single purpose, 8 permission justifications, no remote code, PII + website content, privacy URL, 3 certifications); Store listing description, 300px logo, small + large tiles, 5 screenshots in order, promo video, 7 search terms ("tab organizer" instead of "bookmarks"). All five steps Complete; **In draft, not published**. Product ID `f9aea643-8786-4bcb-af30-52d19232d4f3`, Store ID `0RDCKFGD0JT5`, **CRX ID `jncjhhdongaolhobfjmchjfhcmaekklm`** → redirect URI `https://jncjhhdongaolhobfjmchjfhcmaekklm.chromiumapp.org/`. |
 | 2026-12-09 | Redirect URI `https://jncjhhdongaolhobfjmchjfhcmaekklm.chromiumapp.org/` added to the "MingTab extension" OAuth client (Google Cloud project `mingtab`), next to the GitHub and Chrome Web Store ones; verified after reload. Sign-in to test once the store copy is installed. |
+| 2026-12-09 | **Submitted** by Keith (Publish): 0.15.2 **In review**; Microsoft says to expect an answer within 7 business days. Tester-info answer "Yes" with the certification notes below. Store URL appears once it is published. |
 
 ## Before the first upload
 
