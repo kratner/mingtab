@@ -3,7 +3,7 @@
 What's new in each MingTab release. Downloads and install steps are on the
 [Releases](https://github.com/kratner/mingtab/releases) page.
 
-## Unreleased
+## 0.15.2 — 2026-12-09
 
 ### Added
 
