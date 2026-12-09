@@ -11,6 +11,7 @@ Store's ([LISTING.md](LISTING.md)) unless this file says otherwise.
 | Date | What happened |
 |---|---|
 | 2026-12-09 | Edge build target (`npm run package:edge`), `edge://newtab` handling and a 300×300 store logo added. Not yet submitted. |
+| 2026-12-09 | Tested in **Edge 158** (Mac): all 72 browser tests pass (`E2E_BROWSER=…Microsoft Edge`). Probe of the Edge store build: `chrome.identity.getRedirectURL()` = `https://<id>.chromiumapp.org/`; `favicon`, `sidePanel`, `tabGroups` all granted and working; Edge reports its new-tab page as `edge://newtab/` (now skipped when saving). Keith has a Partner Center account. |
 
 ## Before the first upload
 
@@ -76,7 +77,7 @@ Edge Add-ons gives MingTab a third extension ID (Partner Center shows it on the 
 Google knows the ID:
 
 1. Put the ID in `sync.config.json` as `edgeExtensionId` (for the record).
-2. Check the redirect address Edge uses: install the store copy, open `edge://extensions` → MingTab →
+2. Confirm the redirect address (Edge 158 gives `https://<id>.chromiumapp.org/`, same pattern as Chrome): install the store copy, open `edge://extensions` → MingTab →
    **service worker** (Inspect), and run `chrome.identity.getRedirectURL()`. Expect
    `https://<edge-id>.chromiumapp.org/`.
 3. Google Cloud console (project **mingtab**, keith.ratner@gmail.com) → APIs & Services → Credentials →
@@ -87,9 +88,10 @@ Google knows the ID:
 
 Then sign in under Settings → Sync in the Edge copy and check it syncs with the Chrome copy.
 
-## Check in Edge before (or right after) the first submission
+## Check in Edge
 
-Edge runs Chrome's extension APIs, but these haven't been tried in Edge yet:
+Automated tests and an API probe passed in Edge 158 on 2026-12-09 (see Status). Still worth a hand check
+with the store copy, since automated tests can't click the toolbar or the address bar:
 
 | Check | How |
 |---|---|
