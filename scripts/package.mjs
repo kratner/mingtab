@@ -4,6 +4,8 @@
 // With --store (npm run package:store): builds dist-store/ for the Chrome Web
 // Store instead (no manifest key, no GitHub update checks) and zips it to
 // release/mingtab-<version>-store.zip. Upload that zip in the developer dashboard.
+// With --edge (npm run package:edge): the same for Microsoft Edge Add-ons:
+// dist-edge/ and release/mingtab-<version>-edge.zip, uploaded in Partner Center.
 // Cross-platform: uses the system zip on macOS/Linux, PowerShell on Windows.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -11,20 +13,22 @@ import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
 const { version } = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
-const store = process.argv.includes('--store');
+const edge = process.argv.includes('--edge');
+const store = edge || process.argv.includes('--store');
+const target = edge ? 'edge' : store ? 'store' : null;
 const out = path.join(root, 'release');
-const zip = path.join(out, store ? `mingtab-${version}-store.zip` : `mingtab-${version}.zip`);
-const distDir = path.join(root, store ? 'dist-store' : 'dist');
+const zip = path.join(out, target ? `mingtab-${version}-${target}.zip` : `mingtab-${version}.zip`);
+const distDir = path.join(root, target ? `dist-${target}` : 'dist');
 
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-execFileSync(npm, store ? ['run', 'build', '--', '--outDir', 'dist-store', '--emptyOutDir'] : ['run', 'build'], {
+execFileSync(npm, target ? ['run', 'build', '--', '--outDir', `dist-${target}`, '--emptyOutDir'] : ['run', 'build'], {
   cwd: root,
   stdio: 'inherit',
-  env: store ? { ...process.env, VITE_STORE: '1' } : process.env,
+  env: target ? { ...process.env, VITE_STORE: edge ? 'edge' : '1' } : process.env,
 });
 const manifest = JSON.parse(readFileSync(path.join(distDir, 'manifest.json'), 'utf8'));
 if (manifest.version !== version) throw new Error(`${path.basename(distDir)} is ${manifest.version}, package.json is ${version}`);
-if (store && manifest.key) throw new Error('dist-store/manifest.json has a key: the Chrome Web Store rejects it');
+if (store && manifest.key) throw new Error(`${path.basename(distDir)}/manifest.json has a key: store builds get their ID from the store`);
 if (!store && !manifest.key) throw new Error('dist/manifest.json has no key: the extension ID would not be fixed');
 
 mkdirSync(out, { recursive: true });
@@ -35,7 +39,7 @@ if (process.platform === 'win32') {
   execFileSync('zip', ['-qr', zip, '.'], { cwd: distDir, stdio: 'inherit' });
 }
 if (store) {
-  console.log(`→ ${path.relative(root, zip)} (Chrome Web Store)`);
+  console.log(`→ ${path.relative(root, zip)} (${edge ? 'Microsoft Edge Add-ons' : 'Chrome Web Store'})`);
   process.exit(0);
 }
 

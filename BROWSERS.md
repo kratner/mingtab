@@ -6,6 +6,9 @@ load the same zip; Firefox and Safari need their own builds; phones need the web
 **Legend:** ✅ tested here · 🟡 expected to work from the browser's documentation, not yet
 tested · ❓ unknown · ❌ not available
 
+**Edge Add-ons store (2026-12-09):** `npm run package:edge` builds the Edge store zip; the listing and the
+steps around it are in [docs/store/EDGE.md](docs/store/EDGE.md), including the checks below for Edge.
+
 ## Chromium-based: same zip, "Load unpacked"
 
 | | Chrome | Edge | Brave | Vivaldi | Opera / Arc |

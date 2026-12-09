@@ -5,6 +5,11 @@ What's new in each MingTab release. Downloads and install steps are on the
 
 ## Unreleased
 
+### Added
+
+- **Ready for Microsoft Edge Add-ons.** A separate Edge store build; in Edge, saving a window now skips Edge's own
+  new-tab page the way it skips Chrome's.
+
 ### Fixed
 
 - **Scrolling on a phone or tablet no longer moves cards by accident.** A finger swiping over the board picked up

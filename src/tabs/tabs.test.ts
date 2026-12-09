@@ -9,7 +9,7 @@ describe('isSavableUrl', () => {
     expect(isSavableUrl('chrome://settings/', ext)).toBe(true);
   });
   it('skips empty, new-tab and MingTab pages', () => {
-    for (const u of [undefined, '', 'about:blank', 'chrome://newtab/', 'chrome-search://local-ntp', `${ext}src/newtab/index.html`]) {
+    for (const u of [undefined, '', 'about:blank', 'chrome://newtab/', 'edge://newtab/', 'brave://newtab/', 'chrome-search://local-ntp', `${ext}src/newtab/index.html`]) {
       expect(isSavableUrl(u, ext)).toBe(false);
     }
   });
@@ -217,6 +217,7 @@ describe('openTabIcon', () => {
   const cache = (u: string) => (u.startsWith('http') ? `cache:${u}` : null);
   it('gives MingTab tabs the MingTab icon', () => {
     expect(openTabIcon({ url: 'chrome://newtab/' }, origin, own, cache)).toBe(own);
+    expect(openTabIcon({ url: 'edge://newtab/' }, origin, own, cache)).toBe(own);
     expect(openTabIcon({ url: 'chrome-extension://abc/src/newtab/index.html', favIconUrl: '' }, origin, own, cache)).toBe(own);
   });
   it('keeps web favicons, else falls back to the cache', () => {

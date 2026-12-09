@@ -17,7 +17,8 @@
     "e2e": "playwright test",
     "check": "npm run typecheck && npm test && npm run e2e && npm --prefix worker test",
     "package": "node scripts/package.mjs",
-    "package:store": "node scripts/package.mjs --store"
+    "package:store": "node scripts/package.mjs --store",
+    "package:edge": "node scripts/package.mjs --edge"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

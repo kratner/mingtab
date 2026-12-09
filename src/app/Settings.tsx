@@ -20,7 +20,7 @@ import { downloadJson, readJsonFile, timestamp } from './files';
 import { SyncSettings } from '../sync/SyncSettings';
 import { FourOuncesMark } from './FourOuncesMark';
 import { KOFI_URL } from './support';
-import { AUTO_KEY, STORE_BUILD, checkForUpdate, readUpdateState, runningVersion, isNewer, type UpdateState } from '../update/update';
+import { AUTO_KEY, STORE_BUILD, STORE_NAME, checkForUpdate, readUpdateState, runningVersion, isNewer, type UpdateState } from '../update/update';
 import { TEXT_SIZE, type Corners, type Scheme, type Theme } from './prefs';
 
 interface Props {
@@ -555,7 +555,7 @@ function Updates() {
       <section className="settings-section" aria-labelledby="updates-heading">
         <h3 id="updates-heading">Updates</h3>
         <p>
-          You have MingTab {running}. The Chrome Web Store keeps it up to date.
+          You have MingTab {running}. {STORE_NAME} keeps it up to date.
         </p>
       </section>
     );

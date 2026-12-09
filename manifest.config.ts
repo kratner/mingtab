@@ -8,9 +8,11 @@ const syncOrigin = new URL(process.env.VITE_SYNC_URL || sync.syncUrl).origin;
 // updating MingTab shows no new warning. Test builds point at a local fake
 // Drive (VITE_DRIVE_URL) and grant it up front.
 const testDriveOrigin = process.env.VITE_DRIVE_URL ? new URL(process.env.VITE_DRIVE_URL).origin : null;
-// The Chrome Web Store build leaves out `key`: the store rejects it and gives
-// MingTab its own ID (sync.config.json → storeExtensionId once it's known).
-const store = process.env.VITE_STORE === '1';
+// Store builds (Chrome Web Store: VITE_STORE=1; Edge Add-ons: VITE_STORE=edge)
+// leave out `key`: each store gives MingTab its own ID (sync.config.json →
+// storeExtensionId / edgeExtensionId once it's known).
+const store = !!process.env.VITE_STORE;
+const edge = process.env.VITE_STORE === 'edge';
 
 export default defineManifest({
   manifest_version: 3,
@@ -18,7 +20,8 @@ export default defineManifest({
   // Public key that fixes the extension ID (sync.config.json → extensionId)
   // on every machine; Google sign-in redirects to that ID.
   ...(store ? {} : { key: sync.manifestKey }),
-  description: pkg.description,
+  // The Edge Add-ons listing says Edge, not Chrome.
+  description: edge ? pkg.description.replace('for Chrome', 'for Microsoft Edge') : pkg.description,
   version: pkg.version,
   icons: {
     16: 'icons/icon-16.png',

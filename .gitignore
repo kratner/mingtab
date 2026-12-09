@@ -2,6 +2,7 @@ node_modules/
 dist/
 dist-test/
 dist-store/
+dist-edge/
 test-results/
 playwright-report/
 *.local

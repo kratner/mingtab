@@ -18,20 +18,26 @@ export const GROUP_COLORS: Record<string, string> = {
 };
 
 /**
+ * The browser's new-tab page. Chrome reports it as chrome://newtab/, Edge as
+ * edge://newtab/, Brave as brave://newtab/ (MingTab's new-tab override included).
+ */
+const NEW_TAB = /^(chrome|edge|brave):\/\/newtab/;
+
+/**
  * Whether a tab is worth saving: skips empty tabs, the new-tab page and
- * MingTab's own pages. Other chrome:// pages are kept (they reopen fine).
+ * MingTab's own pages. Other chrome:// (edge://) pages are kept (they reopen fine).
  */
 export function isSavableUrl(url: string | undefined, extensionOrigin: string): boolean {
   if (!url) return false;
-  if (url === 'about:blank' || url.startsWith('chrome://newtab') || url.startsWith('chrome-search://')) return false;
+  if (url === 'about:blank' || NEW_TAB.test(url) || url.startsWith('chrome-search://')) return false;
   if (extensionOrigin && url.startsWith(extensionOrigin)) return false;
   return true;
 }
 
-/** True for MingTab's own pages: the new-tab override (Chrome reports it as chrome://newtab/) and any extension page. */
+/** True for MingTab's own pages: the new-tab override (reported as chrome://newtab/ or edge://newtab/) and any extension page. */
 export function isMingTabUrl(url: string | undefined, extensionOrigin: string): boolean {
   if (!url) return false;
-  return url.startsWith('chrome://newtab') || (!!extensionOrigin && url.startsWith(extensionOrigin));
+  return NEW_TAB.test(url) || (!!extensionOrigin && url.startsWith(extensionOrigin));
 }
 
 /**

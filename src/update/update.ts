@@ -9,10 +9,17 @@ export const RELEASES_URL: string =
   (import.meta.env.VITE_UPDATE_URL as string | undefined) || 'https://api.github.com/repos/kratner/mingtab/releases/latest';
 
 /**
- * The Chrome Web Store build (`npm run package:store`). The store updates MingTab
- * itself, so this build never checks GitHub and never shows an update notice.
+ * A store build: the Chrome Web Store (`npm run package:store`, VITE_STORE=1 or chrome)
+ * or Microsoft Edge Add-ons (`npm run package:edge`, VITE_STORE=edge). The store
+ * updates MingTab itself, so a store build never checks GitHub and never shows an
+ * update notice.
  */
-export const STORE_BUILD: boolean = import.meta.env.VITE_STORE === '1';
+const STORE_ENV = import.meta.env.VITE_STORE as string | undefined;
+export const STORE: 'chrome' | 'edge' | null =
+  STORE_ENV === 'edge' ? 'edge' : STORE_ENV === '1' || STORE_ENV === 'chrome' ? 'chrome' : null;
+export const STORE_BUILD: boolean = STORE !== null;
+/** The store's name, for "… keeps it up to date". */
+export const STORE_NAME: string = STORE === 'edge' ? 'Microsoft Edge Add-ons' : 'The Chrome Web Store';
 
 export const UPDATE_KEY = 'mingtab.update';
 export const SKIPPED_KEY = 'mingtab.update.skipped';
