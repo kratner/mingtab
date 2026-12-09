@@ -12,6 +12,7 @@ Store's ([LISTING.md](LISTING.md)) unless this file says otherwise.
 |---|---|
 | 2026-12-09 | Edge build target (`npm run package:edge`), `edge://newtab` handling and a 300×300 store logo added. Not yet submitted. |
 | 2026-12-09 | Tested in **Edge 158** (Mac): all 72 browser tests pass (`E2E_BROWSER=…Microsoft Edge`). Probe of the Edge store build: `chrome.identity.getRedirectURL()` = `https://<id>.chromiumapp.org/`; `favicon`, `sidePanel`, `tabGroups` all granted and working; Edge reports its new-tab page as `edge://newtab/` (now skipped when saving). Keith has a Partner Center account. |
+| 2026-12-09 | **0.15.2** released on GitHub (touch fix #68 + Edge build). `release/mingtab-0.15.2-edge.zip` ready for the first Partner Center upload. |
 
 ## Before the first upload
 
@@ -22,8 +23,7 @@ Store's ([LISTING.md](LISTING.md)) unless this file says otherwise.
    take a day or two to verify the account.
 2. **Privacy policy page:** <https://fourounces.live/mingtab/privacy/>. Its wording now names Chrome and Edge
    (four-ounces-brand, `site/mingtab/privacy/`); run `scripts/deploy-site.sh` there before you submit.
-3. **Upload the next real version.** The touch fix (b47a00d) is committed after 0.15.1, so a 0.15.1 zip
-   built today carries code that no 0.15.1 release has. Release 0.15.2 first, then `npm run package:edge`.
+3. **Upload a released version** (first upload: 0.15.2), built with `npm run package:edge` from its tag.
 
 ## Upload and fill in
 
