@@ -1,5 +1,7 @@
 # Microsoft Edge Add-ons listing
 
+Dashboard: <https://partner.microsoft.com/en-us/dashboard/microsoftedge/f9aea643-8786-4bcb-af30-52d19232d4f3/packages/dashboard>
+
 Everything Partner Center asks for, ready to paste, plus the steps around the upload. The Edge zip comes from
 `npm run package:edge` (`release/mingtab-<version>-edge.zip`). It's the Chrome Web Store build with two
 differences: the manifest summary says "for Microsoft Edge", and Settings → Updates says "Microsoft Edge
@@ -13,6 +15,7 @@ Store's ([LISTING.md](LISTING.md)) unless this file says otherwise.
 | 2026-12-09 | Edge build target (`npm run package:edge`), `edge://newtab` handling and a 300×300 store logo added. Not yet submitted. |
 | 2026-12-09 | Tested in **Edge 158** (Mac): all 72 browser tests pass (`E2E_BROWSER=…Microsoft Edge`). Probe of the Edge store build: `chrome.identity.getRedirectURL()` = `https://<id>.chromiumapp.org/`; `favicon`, `sidePanel`, `tabGroups` all granted and working; Edge reports its new-tab page as `edge://newtab/` (now skipped when saving). Keith has a Partner Center account. |
 | 2026-12-09 | **0.15.2** released on GitHub (touch fix #68 + Edge build). `release/mingtab-0.15.2-edge.zip` ready for the first Partner Center upload. |
+| 2026-12-09 | Listing filled in by Claude in Partner Center (Keith's account): package 0.15.2 verified; Availability Public, 241 markets + future; Properties Productivity, website/support https://fourounces.live/mingtab/; Privacy as in this file (single purpose, 8 permission justifications, no remote code, PII + website content, privacy URL, 3 certifications); Store listing description, 300px logo, small + large tiles, 5 screenshots in order, promo video, 7 search terms ("tab organizer" instead of "bookmarks"). All five steps Complete; **In draft, not published**. Product ID `f9aea643-8786-4bcb-af30-52d19232d4f3`, Store ID `0RDCKFGD0JT5`, **CRX ID `jncjhhdongaolhobfjmchjfhcmaekklm`** → redirect URI `https://jncjhhdongaolhobfjmchjfhcmaekklm.chromiumapp.org/`. |
 
 ## Before the first upload
 
@@ -56,7 +59,7 @@ Store's ([LISTING.md](LISTING.md)) unless this file says otherwise.
 - **Screenshots** (1280×800, up to 10): the same five as Chrome, in the same order.
   They show Chrome's window frame; retake them in Edge if a reviewer asks.
 - **YouTube video URL:** `https://www.youtube.com/watch?v=Gw_fAAaf64g`
-- **Search terms** (up to 7): tab manager, save tabs, tab groups, sessions, bookmarks, new tab, productivity
+- **Search terms** (up to 7, one per field): tab manager, save tabs, tab groups, sessions, tab organizer, new tab, productivity
 - **Donations:** the description already ends with the ko-fi.com/fourounces line.
 
 ### Submit
