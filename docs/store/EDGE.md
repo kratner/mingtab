@@ -24,8 +24,7 @@ Store's ([LISTING.md](LISTING.md)) unless this file says otherwise.
    Entremax account), and register for the **Microsoft Edge program**. Account type **Individual**, publisher
    display name **Four Ounces**, contact email **keith@fourounces.live**. There's no fee. Microsoft may
    take a day or two to verify the account.
-2. **Privacy policy page:** <https://fourounces.live/mingtab/privacy/>. Its wording now names Chrome and Edge
-   (four-ounces-brand, `site/mingtab/privacy/`); run `scripts/deploy-site.sh` there before you submit.
+2. **Privacy policy page:** <https://fourounces.live/mingtab/privacy/> names Chrome and Edge (deployed 2026-12-09).
 3. **Upload a released version** (first upload: 0.15.2), built with `npm run package:edge` from its tag.
 
 ## Upload and fill in
