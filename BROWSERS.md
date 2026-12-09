@@ -18,7 +18,7 @@ steps around it are in [docs/store/EDGE.md](docs/store/EDGE.md), including the c
 | Side panel | ✅ | ✅ | 🟡 | 🟡 Vivaldi says it supports the Side Panel API (shown as a Web Panel); otherwise use **Settings → Toolbar button → popup** | ❓ |
 | Save windows, open tabs pane | ✅ | ✅ | 🟡 | 🟡 | ❓ |
 | Tab groups (save/restore with color) | ✅ | ✅ | 🟡 | ❓ Vivaldi has its own tab stacks | ❓ |
-| Google sign-in for sync | ✅ | 🟡 redirect is `<id>.chromiumapp.org` (checked); needs the Edge store ID added to the Google client | ❓ Brave limits Google sign-in features; untested | 🟡 | ❓ |
+| Google sign-in for sync | ✅ | 🟡 redirect is `<id>.chromiumapp.org` (checked); Edge store ID added to the Google client 2026-12-09, sign-in to test on the store copy | ❓ Brave limits Google sign-in features; untested | 🟡 | ❓ |
 | `to/` address-bar keyword | ✅ | 🟡 shortcut lookup tested; typing in the address bar not yet | 🟡 | ❓ | ❓ |
 
 **Why the zip carries over:** these browsers run Chrome's extension APIs. The manifest `key`
