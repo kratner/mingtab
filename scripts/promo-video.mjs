@@ -212,6 +212,42 @@ await page.waitForTimeout(500);
 await caption('SAVE', 'Saved and closed. Bring it back whenever you need it.');
 await shot(3.8);
 
+// 3b. Drag and drop: an open tab onto a collection, then a card into another collection.
+// dnd-kit follows pointer events, so the mouse glides in steps with frames taken mid-drag.
+const dragShots = async (from, to, { hover = 1.0, frames = 7, hold = 1.8 } = {}) => {
+  await from.scrollIntoViewIfNeeded();
+  const a = await from.boundingBox();
+  await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+  await page.waitForTimeout(250);
+  await shot(hover);
+  await page.mouse.down();
+  await page.mouse.move(a.x + a.width / 2 + 12, a.y + a.height / 2 + 4, { steps: 4 });
+  const b = await to.boundingBox();
+  const [x0, y0, x1, y1] = [a.x + a.width / 2 + 12, a.y + a.height / 2 + 4, b.x + b.width / 2, b.y + b.height / 2];
+  for (let i = 1; i <= frames; i++) {
+    const k = i / frames, e = k * k * (3 - 2 * k);
+    await page.mouse.move(x0 + (x1 - x0) * e, y0 + (y1 - y0) * e, { steps: 3 });
+    await page.waitForTimeout(60);
+    await shot(0.16);
+  }
+  await page.waitForTimeout(150);
+  await shot(0.6);
+  await page.mouse.up();
+  await page.waitForTimeout(450);
+  await page.mouse.move(640, 700);
+  await shot(hold);
+};
+const region = (name) => page.getByRole('region', { name, exact: true });
+beat();
+await caption('DRAG', 'Drag an open tab onto a collection to save it there.');
+const openTab = page.getByRole('complementary', { name: 'Open tabs' }).locator('.open-tab', { hasText: 'Team standup notes' });
+await openTab.hover();
+await dragShots(openTab.locator('.row-grip'), region('Planning week').locator('.collection-header'));
+beat();
+await caption('DRAG', 'Drag cards to reorder them or move them between collections.');
+const packing = region('Planning week').locator('.card', { hasText: 'Packing list' });
+await packing.hover();
+await dragShots(packing.locator('.row-grip'), region('Lisbon trip').locator('.card').last());
 // 4. Search
 beat();
 await caption('SEARCH', 'Find anything you saved, or any open tab. Press /.');
