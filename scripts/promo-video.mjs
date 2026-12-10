@@ -93,10 +93,15 @@ await page.locator('.card').first().waitFor();
 await page.getByRole('button', { name: 'Rename Imported from Toby' }).click();
 await page.getByRole('navigation', { name: 'Spaces' }).getByRole('button', { name: 'Work', exact: true }).waitFor();
 await page.getByRole('button', { name: 'Star October release' }).click();
-await page.getByRole('button', { name: 'Tag Lisbon trip' }).click();
+// Tags live in each collection's actions menu (⋯).
+const tagMenu = async () => {
+  await page.getByRole('button', { name: 'More actions for Lisbon trip' }).click();
+  await page.getByRole('menuitem', { name: 'Tag Lisbon trip' }).click();
+};
+await tagMenu();
 await page.getByRole('combobox', { name: 'Add tag to Lisbon trip' }).fill('Travel');
 await page.getByRole('combobox', { name: 'Add tag to Lisbon trip' }).press('Enter');
-await page.getByRole('button', { name: 'Tag Lisbon trip' }).click();
+await tagMenu();
 
 const setTheme = async (mode) => {
   await page.evaluate((m) => localStorage.setItem('mingtab.theme', m), mode);
