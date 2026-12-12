@@ -319,6 +319,7 @@ function OpenTabRow({
         className="row-grip"
         aria-hidden="true"
         title={savable ? 'Drag to reorder, or into a collection' : 'Drag to reorder'}
+        onContextMenu={(e) => e.preventDefault()}
       >
         ⠿
       </span>

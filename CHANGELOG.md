@@ -3,6 +3,15 @@
 What's new in each MingTab release. Downloads and install steps are on the
 [Releases](https://github.com/kratner/mingtab/releases) page.
 
+## Unreleased
+
+### Fixed
+
+- **On a phone, a card moves only when you hold its ⠿ grip.** Resting a finger on a card before swiping could
+  still pick it up. Now a finger drags only from the ⠿ grip, after holding it for half a second (a short buzz
+  says the card is picked up); a swipe anywhere else always scrolls. Next items have a grip now too. Mouse
+  dragging works as before.
+
 ## 0.15.2 — 2026-12-09
 
 ### Added

@@ -103,9 +103,9 @@ export function CardRow({ card, startEditing = false }: { card: Card; startEditi
     >
       <div className="card-main">
         {selecting && <SelectBox id={card.id} label={title} />}
-        {/* The whole row drags (6px threshold); the grip, shown on hover, is the visible cue. */}
+        {/* A mouse drags the whole row (6px threshold); a finger drags only from the grip, after a hold. */}
         {!selecting && !editing && (
-          <span className="row-grip" aria-hidden="true" title="Drag to move">
+          <span className="row-grip" aria-hidden="true" title="Drag to move" onContextMenu={(e) => e.preventDefault()}>
             ⠿
           </span>
         )}

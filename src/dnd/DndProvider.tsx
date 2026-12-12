@@ -202,8 +202,30 @@ function label(d: DragData) {
   return d.tab.title || d.tab.url || 'Tab';
 }
 
-/** How long a finger must rest on a card, tab or collection before it can be dragged. */
-export const TOUCH_HOLD_MS = 250;
+/** How long a finger must rest on a drag handle before the row can be dragged (#68: 250ms was too easy to trip). */
+export const TOUCH_HOLD_MS = 500;
+
+/** The ⠿ handles: on a card, an open tab, a Next item and a collection header. Touch drags start only here. */
+export const DRAG_HANDLE = '.row-grip, .drag-handle';
+
+/**
+ * Touch: a drag starts only from a drag handle, never from the rest of a row, so a finger swiping anywhere on the
+ * board scrolls it however long it rested first (#68). The mouse still drags from anywhere on the row.
+ */
+const [touchActivator] = TouchSensor.activators as [(typeof TouchSensor.activators)[number]];
+
+class HandleTouchSensor extends TouchSensor {
+  static activators = [
+    {
+      eventName: 'onTouchStart' as const,
+      handler: (...args: Parameters<typeof touchActivator.handler>) => {
+        const target = args[0].nativeEvent.target;
+        if (!(target instanceof Element) || !target.closest(DRAG_HANDLE)) return false;
+        return touchActivator.handler(...args);
+      },
+    },
+  ];
+}
 
 /**
  * After a touch drag ends, the browser can still send a click to the row the finger started on: a finger held long
@@ -225,9 +247,8 @@ export function DndProvider({ children }: { children: ReactNode }) {
   const sensors = useSensors(
     // Mouse and pen: a 6px threshold keeps plain clicks (open link, focus tab, buttons) working.
     useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
-    // Touch: press and hold before a drag starts, so a finger swiping to scroll the board never picks a card up.
-    // Moving more than `tolerance` during the hold cancels it and the browser scrolls (touch-action in app.css).
-    useSensor(TouchSensor, { activationConstraint: { delay: TOUCH_HOLD_MS, tolerance: 5 } }),
+    // Touch: press and hold a handle before a drag starts. Moving more than `tolerance` during the hold cancels it.
+    useSensor(HandleTouchSensor, { activationConstraint: { delay: TOUCH_HOLD_MS, tolerance: 8 } }),
     useSensor(KeyboardSensor, { coordinateGetter: keyboardCoordinates }),
   );
   const [dragging, setDragging] = useState<DragData | null>(null);
@@ -285,6 +306,8 @@ export function DndProvider({ children }: { children: ReactNode }) {
       collisionDetection={collision}
       onDragStart={(e: DragStartEvent) => {
         byTouch.current = typeof TouchEvent !== 'undefined' && e.activatorEvent instanceof TouchEvent;
+        // A short buzz says the hold worked and the row is picked up (phones that support it).
+        if (byTouch.current) navigator.vibrate?.(15);
         setDragging((e.active.data.current as DragData) ?? null);
       }}
       onDragMove={track}

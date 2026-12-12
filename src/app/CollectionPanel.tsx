@@ -206,6 +206,7 @@ export function CollectionPanel({ collection, isNew, reorderable = true, highlig
             className="icon-btn drag-handle"
             aria-label={`Drag ${collection.title}`}
             title="Drag to reorder or move to another space"
+            onContextMenu={(e) => e.preventDefault()}
             {...attributes}
             {...listeners}
           >

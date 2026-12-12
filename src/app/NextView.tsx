@@ -29,6 +29,12 @@ function Row({ item }: { item: NextItem }) {
       aria-label={item.title}
     >
       <div className="card-main">
+        {/* A finger drags only from the grip (see CardRow). */}
+        {!done && (
+          <span className="row-grip" aria-hidden="true" title="Drag to reorder" onContextMenu={(e) => e.preventDefault()}>
+            ⠿
+          </span>
+        )}
         <input
           type="checkbox"
           className="next-check"

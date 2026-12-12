@@ -2,8 +2,8 @@ import path from 'node:path';
 import type { CDPSession, Locator, Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 
-// Touch on a phone (kratner/planning#68): a finger swiping over cards scrolls the board and never picks a card up;
-// press and hold picks it up on purpose. Real touch input through the DevTools protocol, so the browser's own
+// Touch on a phone (kratner/planning#68): a finger swiping over cards scrolls the board and never picks a card up,
+// however long it rested first; pressing and holding the ⠿ grip picks it up on purpose. Real touch input through the DevTools protocol, so the browser's own
 // touch-action and scrolling apply, as on a phone.
 
 // Collections A(a1 a2 a3), B(b1 b2), C(c1) in one space.
@@ -84,20 +84,38 @@ test('a quick finger swipe across cards never drags one', async ({ page, extensi
   expect(await cardTitles(page, 'A')).toEqual(['a1', 'a2', 'a3']);
 });
 
-test('press and hold, then move: the card drags and lands', async ({ page, extensionId }) => {
+const grip = (page: Page, card: string) => page.locator('.card', { hasText: card }).locator('.row-grip');
+
+test('a finger that rests on a card body, then moves, scrolls and never drags', async ({ page, extensionId }) => {
   const cdp = await setUp(page, extensionId);
   const a = page.getByRole('region', { name: 'A', exact: true });
-  expect(await fingerDrag(page, cdp, await centre(a.locator('.card', { hasText: 'a1' })), await centre(a.locator('.card', { hasText: 'a3' })), 400)).toBe(true);
+  // Longer than the hold: only the grip picks a card up.
+  const pickedUp = await fingerDrag(page, cdp, await centre(a.locator('.card-title', { hasText: 'a1' })), await centre(a.locator('.card', { hasText: 'a3' })), 800);
+  expect(pickedUp).toBe(false);
+  expect(await cardTitles(page, 'A')).toEqual(['a1', 'a2', 'a3']);
+});
+
+test('a short press on the grip, then moving, does not drag', async ({ page, extensionId }) => {
+  const cdp = await setUp(page, extensionId);
+  const a = page.getByRole('region', { name: 'A', exact: true });
+  expect(await fingerDrag(page, cdp, await centre(grip(page, 'a1')), await centre(a.locator('.card', { hasText: 'a3' })), 250)).toBe(false);
+  expect(await cardTitles(page, 'A')).toEqual(['a1', 'a2', 'a3']);
+});
+
+test('press and hold the grip, then move: the card drags and lands', async ({ page, extensionId }) => {
+  const cdp = await setUp(page, extensionId);
+  const a = page.getByRole('region', { name: 'A', exact: true });
+  expect(await fingerDrag(page, cdp, await centre(grip(page, 'a1')), await centre(a.locator('.card', { hasText: 'a3' })), 700)).toBe(true);
   await expect.poll(() => cardTitles(page, 'A')).toEqual(['a2', 'a3', 'a1']);
 });
 
-test('press and hold, then lift without moving: nothing moves and no link opens', async ({ page, context, extensionId }) => {
+test('press and hold the grip, then lift without moving: nothing moves and no link opens', async ({ page, context, extensionId }) => {
   const cdp = await setUp(page, extensionId);
   let opened = 0;
   context.on('page', () => opened++);
-  const p = await centre(page.getByRole('link', { name: 'a2' }));
+  const p = await centre(grip(page, 'a2'));
   await touch(cdp, 'touchStart', p);
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(700);
   await touch(cdp, 'touchEnd');
   await page.waitForTimeout(800);
   expect(opened).toBe(0);
