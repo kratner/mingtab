@@ -17,6 +17,7 @@ in this folder.
 | 2026-11-25 | **0.14.0** (`mingtab-0.14.0-store.zip`: text size slider, 90% default text, square corners; includes 0.13.3) **submitted for review**. |
 | 2026-11-27 | **0.14.0 approved and live** (store page shows 0.14.0). |
 | 2026-11-27 | **0.15.0** (`mingtab-0.15.0-store.zip`: sort by tabs / last opened, group by year and site, Restore dates from Toby, ⋯ header menu, MingTab tab title; same permissions as 0.14.0) **submitted for review**, publish automatically after review. Submit was blocked until the Support URL moved from GitHub issues to https://fourounces.live/mingtab/. |
+| 2026-12-11 | **0.15.3** store zip built (`release/mingtab-0.15.3-store.zip`: on touch, cards drag only from the ⠿ grip after a 500ms hold; includes 0.15.2's touch fix and Edge handling, which never went to this store). Same permissions as 0.15.0. Waiting for Keith to upload and submit. |
 
 Promo video (Four Ounces YouTube channel, unlisted): <https://youtu.be/Gw_fAAaf64g>. **After approval:** Store listing → Global promo video → paste `https://www.youtube.com/watch?v=Gw_fAAaf64g`, save, submit. Built by `scripts/promo-video.mjs`.
 
