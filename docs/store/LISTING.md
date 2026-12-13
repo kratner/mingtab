@@ -22,6 +22,7 @@ in this folder.
 | 2026-12-13 | **0.15.3 approved and live** (store page shows Version 0.15.3, Updated December 11, 2026). |
 | 2026-12-13 | **0.15.4** store zip built (`release/mingtab-0.15.4-store.zip`: a touch on a ⠿ grip turns off Android's long-press, which dropped the card the moment 0.15.3 picked it up). Same permissions. |
 | 2026-12-13 | **0.15.4 uploaded and submitted for review** (Keith). |
+| 2026-12-13 | **0.15.4 approved and live** (store confirmation 4:04 PM; store page shows Version 0.15.4, Updated December 13, 2026). |
 
 Promo video (Four Ounces YouTube channel, unlisted): <https://youtu.be/Gw_fAAaf64g>. **After approval:** Store listing → Global promo video → paste `https://www.youtube.com/watch?v=Gw_fAAaf64g`, save, submit. Built by `scripts/promo-video.mjs`.
 
