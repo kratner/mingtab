@@ -121,3 +121,20 @@ test('press and hold the grip, then lift without moving: nothing moves and no li
   expect(opened).toBe(0);
   expect(await cardTitles(page, 'A')).toEqual(['a1', 'a2', 'a3']);
 });
+
+test('a touch on the grip turns off the browser\'s own long-press; a touch on the card body does not', async ({ page, extensionId }) => {
+  await setUp(page, extensionId);
+  // Android's long-press (text selection, menu, native drag) cancels the touch and dropped a card the moment it was
+  // picked up (#68). Cancelling touchstart on the grip stops it; elsewhere the browser keeps its gestures.
+  const prevented = (selector: string) =>
+    page.locator(selector).first().evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const t = new Touch({ identifier: 1, target: el, clientX: r.x + r.width / 2, clientY: r.y + r.height / 2 });
+      const e = new TouchEvent('touchstart', { touches: [t], targetTouches: [t], changedTouches: [t], bubbles: true, cancelable: true });
+      el.dispatchEvent(e);
+      el.dispatchEvent(new TouchEvent('touchcancel', { changedTouches: [t], bubbles: true, cancelable: true }));
+      return e.defaultPrevented;
+    });
+  expect(await prevented('.card .row-grip')).toBe(true);
+  expect(await prevented('.card .card-title')).toBe(false);
+});

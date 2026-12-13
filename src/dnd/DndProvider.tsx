@@ -16,7 +16,7 @@ import {
 } from '@dnd-kit/core';
 import { sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import { getEventCoordinates } from '@dnd-kit/utilities';
-import { createContext, useContext, useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { db } from '../db/db';
 import { displayTitle } from '../db/schema';
 import { isSameTabPlace } from '../tabs/tabs';
@@ -243,7 +243,26 @@ function swallowNextClick() {
   setTimeout(off, 300);
 }
 
+/**
+ * A finger on a grip belongs to MingTab, not the browser. Android's own long-press (select text, open a menu, start a
+ * native drag) fires at about the same moment as our hold and cancels the touch, which dropped the card the instant
+ * it was picked up (#68, Vivaldi on Android). Cancelling touchstart on a grip turns those gestures off for that touch;
+ * the touch events themselves still reach dnd-kit. React's own onTouchStart is passive, so this has to be a native
+ * listener with passive: false; and it listens in the bubble phase on document, after React's root listener, because
+ * dnd-kit ignores a touchstart that is already defaultPrevented.
+ */
+function useGripOwnsTouch() {
+  useEffect(() => {
+    const own = (e: TouchEvent) => {
+      if (e.cancelable && e.target instanceof Element && e.target.closest(DRAG_HANDLE)) e.preventDefault();
+    };
+    document.addEventListener('touchstart', own, { passive: false });
+    return () => document.removeEventListener('touchstart', own);
+  }, []);
+}
+
 export function DndProvider({ children }: { children: ReactNode }) {
+  useGripOwnsTouch();
   const sensors = useSensors(
     // Mouse and pen: a 6px threshold keeps plain clicks (open link, focus tab, buttons) working.
     useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),

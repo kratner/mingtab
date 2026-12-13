@@ -3,6 +3,14 @@
 What's new in each MingTab release. Downloads and install steps are on the
 [Releases](https://github.com/kratner/mingtab/releases) page.
 
+## Unreleased
+
+### Fixed
+
+- **Holding a card's ⠿ grip on Android now picks it up and keeps it.** In 0.15.3 the card was picked up (with a
+  buzz) and dropped again at once: the phone's own long-press, which fires at about the same moment, cancelled the
+  touch. A touch on a grip now turns that long-press off.
+
 ## 0.15.3 — 2026-12-11
 
 ### Fixed
