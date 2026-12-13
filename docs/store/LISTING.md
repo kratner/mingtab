@@ -20,6 +20,7 @@ in this folder.
 | 2026-12-11 | **0.15.3** store zip built (`release/mingtab-0.15.3-store.zip`: on touch, cards drag only from the ⠿ grip after a 500ms hold; includes 0.15.2's touch fix and Edge handling, which never went to this store). Same permissions as 0.15.0. |
 | 2026-12-11 | **0.15.3 uploaded and submitted for review** (Keith). |
 | 2026-12-13 | **0.15.3 approved and live** (store page shows Version 0.15.3, Updated December 11, 2026). |
+| 2026-12-13 | **0.15.4** store zip built (`release/mingtab-0.15.4-store.zip`: a touch on a ⠿ grip turns off Android's long-press, which dropped the card the moment 0.15.3 picked it up). Same permissions. Waiting for Keith to upload and submit. |
 
 Promo video (Four Ounces YouTube channel, unlisted): <https://youtu.be/Gw_fAAaf64g>. **After approval:** Store listing → Global promo video → paste `https://www.youtube.com/watch?v=Gw_fAAaf64g`, save, submit. Built by `scripts/promo-video.mjs`.
 
